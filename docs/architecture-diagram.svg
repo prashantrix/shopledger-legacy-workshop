@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 1800 1800"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#50728f"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1800" rx="0" fill="#f8fafc" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="40" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#102a43">ShopLedger — Application Architecture</text>
+<text x="40" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#60758a">Source-verified structure and order creation path</text>
+<rect x="20" y="105" width="1760" height="200" rx="18" fill="#edf5fd" stroke="#d8e2ec" stroke-width="1.5"/>
+<text x="40" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#17324c">1  UI LAYER</text>
+<text x="40" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#577087">public/index.html + public/js/app.js + public/css/style.css • served by server.js</text>
+<rect x="40" y="175" width="328" height="110" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="40" y="175" width="328" height="6" rx="3" fill="#e8f2fc" stroke="#e8f2fc" stroke-width="1.5"/>
+<text x="55" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">Point of sale</text>
+<text x="55" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Catalog, search, quantity controls</text>
+<text x="55" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Bill desk, coupon and live preview</text>
+<rect x="388" y="175" width="328" height="110" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="388" y="175" width="328" height="6" rx="3" fill="#e8f2fc" stroke="#e8f2fc" stroke-width="1.5"/>
+<text x="403" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">Order history</text>
+<text x="403" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Search, filter, cancel</text>
+<text x="403" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Printable invoice link</text>
+<rect x="736" y="175" width="328" height="110" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="736" y="175" width="328" height="6" rx="3" fill="#e8f2fc" stroke="#e8f2fc" stroke-width="1.5"/>
+<text x="751" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">Customer khata</text>
+<text x="751" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Balances and settlement form</text>
+<text x="751" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Settlement history</text>
+<rect x="1084" y="175" width="328" height="110" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1084" y="175" width="328" height="6" rx="3" fill="#e8f2fc" stroke="#e8f2fc" stroke-width="1.5"/>
+<text x="1099" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">GST reconciliation</text>
+<text x="1099" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Invoice comparison table</text>
+<text x="1099" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Mismatch alert</text>
+<rect x="1432" y="175" width="328" height="110" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1432" y="175" width="328" height="6" rx="3" fill="#e8f2fc" stroke="#e8f2fc" stroke-width="1.5"/>
+<text x="1447" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">Dashboard + stock</text>
+<text x="1447" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Sales, GST and stock KPIs</text>
+<text x="1447" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Warehouse reservation matrix</text>
+<rect x="20" y="325" width="1760" height="255" rx="18" fill="#f1f5fb" stroke="#d8e2ec" stroke-width="1.5"/>
+<text x="40" y="359" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#17324c">2  ROUTING LAYER</text>
+<text x="40" y="383" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#577087">server.js mounts four Express routers at /api; printable invoice lives in server.js</text>
+<rect x="40" y="395" width="400" height="165" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="40" y="395" width="400" height="6" rx="3" fill="#bfd9f2" stroke="#bfd9f2" stroke-width="1.5"/>
+<text x="55" y="426" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">routes/products.js</text>
+<text x="55" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">GET /api/products</text>
+<text x="55" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">GET /api/coupons</text>
+<text x="55" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses store, inventory, tax, coupons</text>
+<rect x="480" y="395" width="400" height="165" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="480" y="395" width="400" height="6" rx="3" fill="#bfd9f2" stroke="#bfd9f2" stroke-width="1.5"/>
+<text x="495" y="426" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">routes/orders.js</text>
+<text x="495" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">GET /api/orders and /api/orders/:id</text>
+<text x="495" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">POST /api/orders; POST /api/orders/:id/cancel</text>
+<text x="495" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses store, inventory, pricing, coupons,</text>
+<text x="495" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">orders, ledger</text>
+<rect x="920" y="395" width="400" height="165" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="920" y="395" width="400" height="6" rx="3" fill="#bfd9f2" stroke="#bfd9f2" stroke-width="1.5"/>
+<text x="935" y="426" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">routes/customers.js</text>
+<text x="935" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">GET /api/customers</text>
+<text x="935" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">POST /api/customers/:id/settle</text>
+<text x="935" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses store, ledger</text>
+<rect x="1360" y="395" width="400" height="165" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1360" y="395" width="400" height="6" rx="3" fill="#bfd9f2" stroke="#bfd9f2" stroke-width="1.5"/>
+<text x="1375" y="426" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">routes/reports.js</text>
+<text x="1375" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">GET /api/reports/dashboard</text>
+<text x="1375" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">POST /api/pricing/preview</text>
+<text x="1375" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">GET /api/reports/gst-reconciliation</text>
+<text x="1375" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">GET /api/admin/export</text>
+<text x="1375" y="526" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses config, store, reports, pricing, coupons</text>
+<rect x="20" y="600" width="1760" height="360" rx="18" fill="#eef8f2" stroke="#d8e2ec" stroke-width="1.5"/>
+<text x="40" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#17324c">3  LOGIC / MODULE LAYER</text>
+<text x="40" y="658" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#577087">Every lib/ file shown • each card names its role and direct module use</text>
+<rect x="40" y="670" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="40" y="670" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="55" y="701" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">coupons.js</text>
+<text x="55" y="725" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Coupon rules and validation</text>
+<text x="55" y="744" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Reads config.js</text>
+<rect x="388" y="670" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="388" y="670" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="403" y="701" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">dates.js</text>
+<text x="403" y="725" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Today, date keys, fiscal year</text>
+<text x="403" y="744" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Used by orders and ledger</text>
+<rect x="736" y="670" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="736" y="670" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="751" y="701" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">inventory.js</text>
+<text x="751" y="725" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Find/check/reserve/release stock</text>
+<text x="751" y="744" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Reads config.js</text>
+<rect x="1084" y="670" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1084" y="670" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="1099" y="701" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">invoice.js</text>
+<text x="1099" y="725" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Invoice totals and printable HTML</text>
+<text x="1099" y="744" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Reads config.js</text>
+<rect x="1432" y="670" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1432" y="670" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="1447" y="701" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">ledger.js</text>
+<text x="1447" y="725" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Khata charges and settlements</text>
+<text x="1447" y="744" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses dates.js</text>
+<rect x="40" y="815" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="40" y="815" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="55" y="846" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">orders.js</text>
+<text x="55" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Add/get/list/cancel orders</text>
+<text x="55" y="889" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses dates, inventory, ledger</text>
+<rect x="388" y="815" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="388" y="815" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="403" y="846" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">pricing.js</text>
+<text x="403" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Subtotal, discount, final totals</text>
+<text x="403" y="889" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses tax.js and coupons.js</text>
+<rect x="736" y="815" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="736" y="815" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="751" y="846" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">reports.js</text>
+<text x="751" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Dashboard + GST reconciliation</text>
+<text x="751" y="889" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Uses inventory, ledger, invoice</text>
+<rect x="1084" y="815" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1084" y="815" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="1099" y="846" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">store.js</text>
+<text x="1099" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Read/write db.json; append audit</text>
+<text x="1099" y="889" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Only module that persists JSON</text>
+<rect x="1432" y="815" width="328" height="125" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1432" y="815" width="328" height="6" rx="3" fill="#bfe5cb" stroke="#bfe5cb" stroke-width="1.5"/>
+<text x="1447" y="846" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">tax.js</text>
+<text x="1447" y="870" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">HSN GST rate; CGST/SGST split</text>
+<text x="1447" y="889" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Reads config.js</text>
+<rect x="20" y="980" width="1760" height="170" rx="18" fill="#fff8ec" stroke="#d8e2ec" stroke-width="1.5"/>
+<text x="40" y="1014" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#17324c">4  CONFIGURATION &amp; DATA</text>
+<text x="40" y="1038" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#577087">No database service: records persist in the project JSON file</text>
+<rect x="40" y="1045" width="560" height="85" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="40" y="1045" width="560" height="6" rx="3" fill="#f0d9ae" stroke="#f0d9ae" stroke-width="1.5"/>
+<text x="55" y="1076" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">config.js</text>
+<text x="55" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Port, shop, GST, inventory, coupons, admin key</text>
+<rect x="620" y="1045" width="560" height="85" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="620" y="1045" width="560" height="6" rx="3" fill="#f0d9ae" stroke="#f0d9ae" stroke-width="1.5"/>
+<text x="635" y="1076" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">data/db.json</text>
+<text x="635" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Products, customers, orders, settlements, audit, IDs</text>
+<rect x="1200" y="1045" width="560" height="85" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1200" y="1045" width="560" height="6" rx="3" fill="#f0d9ae" stroke="#f0d9ae" stroke-width="1.5"/>
+<text x="1215" y="1076" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">server.js + dependencies</text>
+<text x="1215" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Node.js, Express, body-parser; static UI + invoice route</text>
+<rect x="20" y="1170" width="1760" height="455" rx="18" fill="#edf5ff" stroke="#d8e2ec" stroke-width="1.5"/>
+<text x="40" y="1204" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#17324c">5  ORDER PLACEMENT  •  POST /api/orders</text>
+<text x="40" y="1228" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#577087">Blue path follows source order. Failed validation returns an error before store.write.</text>
+<rect x="40" y="1245" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="40" y="1245" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="55" y="1276" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">1  Build bill</text>
+<text x="55" y="1300" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Select product IDs and quantities</text>
+<text x="55" y="1319" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Set customer, payment, status, coupon</text>
+<path d="M368 1305 L381 1305" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="388" y="1245" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="388" y="1245" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="403" y="1276" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">2  POST request</text>
+<text x="403" y="1300" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">app.js sends JSON to /api/orders</text>
+<path d="M716 1305 L729 1305" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="736" y="1245" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="736" y="1245" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="751" y="1276" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">3  Resolve items</text>
+<text x="751" y="1300" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">store.read; inventory.find</text>
+<text x="751" y="1319" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Missing/unknown items: HTTP 400</text>
+<path d="M1064 1305 L1077 1305" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="1084" y="1245" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1084" y="1245" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="1099" y="1276" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">4  Check stock</text>
+<text x="1099" y="1300" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">inventory.check</text>
+<text x="1099" y="1319" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Shortage: HTTP 409</text>
+<path d="M1412 1305 L1425 1305" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="1432" y="1245" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1432" y="1245" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="1447" y="1276" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">5  Validate coupon</text>
+<text x="1447" y="1300" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">pricing.subtotal; coupons.normalizeCode</text>
+<text x="1447" y="1319" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">coupons.validate; invalid: HTTP 400</text>
+<path d="M1596 1365 L1596 1392" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="1432" y="1400" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1432" y="1400" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="1447" y="1431" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">6  Compute totals</text>
+<text x="1447" y="1455" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">pricing.computeTotals uses coupons</text>
+<text x="1447" y="1474" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">and tax.js with HSN config rates</text>
+<path d="M1432 1460 L1419 1460" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="1084" y="1400" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="1084" y="1400" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="1099" y="1431" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">7  Khata if selected</text>
+<text x="1099" y="1455" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">ledger.findCustomer then charge</text>
+<text x="1099" y="1474" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Missing/over limit: HTTP 400/409</text>
+<path d="M1084 1460 L1071 1460" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="736" y="1400" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="736" y="1400" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="751" y="1431" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">8  Reserve + add</text>
+<text x="751" y="1455" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">inventory.reserve; orders.add</text>
+<text x="751" y="1474" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">Order gets ID/date and is added to db</text>
+<path d="M736 1460 L723 1460" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="388" y="1400" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="388" y="1400" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="403" y="1431" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">9  Audit + save</text>
+<text x="403" y="1455" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">store.appendAudit; store.write</text>
+<text x="403" y="1474" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">data/db.json updated</text>
+<path d="M388 1460 L375 1460" stroke="#2372b7" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="40" y="1400" width="328" height="120" rx="12" fill="#fff" stroke="#bdcad8" stroke-width="1.5"/>
+<rect x="40" y="1400" width="328" height="6" rx="3" fill="#b7d8f5" stroke="#b7d8f5" stroke-width="1.5"/>
+<text x="55" y="1431" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#142f4b">10  Respond</text>
+<text x="55" y="1455" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">HTTP 201 JSON order</text>
+<text x="55" y="1474" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#40546a">UI refreshes orders and dashboard</text>
+<text x="40" y="1565" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#3f5870">Live cart preview: POST /api/pricing/preview in routes/reports.js uses pricing.js and coupons.js.</text>
+<text x="40" y="1590" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#3f5870">Invoice view: GET /orders/:id/invoice in server.js uses store.read, orders.get and invoice.render.</text>
+<rect x="20" y="1645" width="1760" height="130" rx="16" fill="#fff" stroke="#d8e2ec" stroke-width="1.5"/>
+<text x="40" y="1680" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#17324c">Source notes</text>
+<text x="40" y="1710" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#40546a">Order creation saves once after stock reservation, optional khata charge, order insertion and audit entry.</text>
+<text x="40" y="1735" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#40546a">All four routes and ten lib modules are shown. The commented PDF route is not part of the running app.</text>
+</svg>
